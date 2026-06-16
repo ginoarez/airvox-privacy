@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad - AirVox</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.6; }
+    h1 { color: #1a1a2e; }
+    h2 { color: #16213e; margin-top: 30px; }
+    p { margin: 10px 0; }
+    ul { margin: 10px 0 10px 20px; }
+    h3 { color: #2a2a5a; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <h1>Política de Privacidad de AirVox</h1>
+  <p><strong>Última actualización:</strong> 17 de abril de 2026</p>
+
+  <p>Esta política de privacidad describe cómo AirVox ("la aplicación", "nosotros") recopila, usa y protege la información del usuario.</p>
+
+  <h2>1. Información que recopilamos</h2>
+  <ul>
+    <li><strong>Voz:</strong> La aplicación accede al micrófono para reconocer comandos de voz. El audio se procesa localmente mediante el reconocedor de voz nativo de Android y no se almacena ni se envía a nuestros servidores.</li>
+    <li><strong>Contactos:</strong> Se accede a la lista de contactos únicamente cuando el usuario solicita realizar llamadas o enviar mensajes a través de comandos de voz. No almacenamos ni compartimos esta información.</li>
+    <li><strong>Cámara:</strong> Se accede a la cámara frontal únicamente cuando el usuario activa el modo de control por gestos (AirControl). El video se procesa en tiempo real en el dispositivo y no se almacena.</li>
+    <li><strong>Comandos de voz:</strong> Los comandos pueden enviarse a la API de Google Gemini para su interpretación. Consulta la política de privacidad de Google para más información.</li>
+  </ul>
+
+  <h2>2. Cómo usamos la información</h2>
+  <ul>
+    <li>Ejecutar comandos de voz solicitados por el usuario (llamadas, mensajes, control de apps)</li>
+    <li>Detectar gestos para controlar el dispositivo sin contacto</li>
+    <li>Mejorar la precisión del reconocimiento de comandos</li>
+  </ul>
+
+  <h2>3. Servicios de terceros</h2>
+
+  <h3>3.1 Google Gemini API</h3>
+  <p>AirVox envía comandos de voz a la API de Google Gemini para su interpretación cuando el parser local no puede resolverlos. No se envían datos de audio, solo texto transcrito. Consulta la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</p>
+
+  <h3>3.2 Google MediaPipe</h3>
+  <p>El modo AirControl utiliza Google MediaPipe para la detección de gestos de manos mediante la cámara frontal. El procesamiento ocurre completamente en el dispositivo; no se transmiten imágenes ni video a internet.</p>
+  <p>MediaPipe puede recopilar los siguientes datos con fines de diagnóstico y análisis de uso:</p>
+  <ul>
+    <li><strong>Información del dispositivo:</strong> Fabricante, modelo, versión de SO y aceleradores de hardware disponibles (GPU/DSP)</li>
+    <li><strong>Identificación de la app:</strong> Nombre del paquete y versión de la aplicación</li>
+    <li><strong>Configuración de la API:</strong> Formato de imagen, resolución y versión de MediaPipe utilizada</li>
+    <li><strong>Eventos:</strong> Inicialización, descarga de modelo, ejecución y detección</li>
+    <li><strong>Códigos de error:</strong> Para diagnóstico</li>
+    <li><strong>Métricas de rendimiento:</strong> Para fines de diagnóstico</li>
+    <li><strong>Identificadores por instalación:</strong> No identifican al usuario ni al dispositivo físico; se usan para configuración remota y análisis de uso</li>
+    <li><strong>Direcciones IP:</strong> Recopiladas temporalmente para diagnóstico de configuración remota</li>
+  </ul>
+  <p>Estos datos son utilizados exclusivamente por Google para mejorar MediaPipe y no se comparten con terceros. Consulta la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</p>
+
+  <h3>3.3 RevenueCat</h3>
+  <p>AirVox utiliza RevenueCat para gestionar suscripciones y compras dentro de la aplicación. RevenueCat puede recopilar identificadores de dispositivo y datos de transacciones. Consulta la <a href="https://www.revenuecat.com/privacy">política de privacidad de RevenueCat</a>.</p>
+
+  <h2>4. Almacenamiento de datos</h2>
+  <p>AirVox almacena únicamente preferencias de configuración del usuario de forma local en el dispositivo mediante SharedPreferences. No mantenemos bases de datos externas con información personal del usuario.</p>
+
+  <h2>5. Permisos requeridos</h2>
+  <ul>
+    <li><strong>RECORD_AUDIO:</strong> Para reconocimiento de comandos de voz</li>
+    <li><strong>CAMERA:</strong> Para detección de gestos con la cámara frontal (modo AirControl)</li>
+    <li><strong>READ_CONTACTS:</strong> Para buscar contactos al enviar mensajes o realizar llamadas por voz</li>
+    <li><strong>CALL_PHONE:</strong> Para realizar llamadas mediante comandos de voz</li>
+    <li><strong>SYSTEM_ALERT_WINDOW:</strong> Para mostrar el overlay flotante de control sobre otras apps</li>
+    <li><strong>POST_NOTIFICATIONS:</strong> Para mostrar notificaciones del servicio en segundo plano</li>
+    <li><strong>INTERNET:</strong> Para comunicarse con la API de Gemini al interpretar comandos</li>
+    <li><strong>RECEIVE_BOOT_COMPLETED:</strong> Para restaurar tareas programadas al reiniciar el dispositivo</li>
+    <li><strong>SCHEDULE_EXACT_ALARM:</strong> Para ejecutar tareas programadas en el horario exacto definido por el usuario</li>
+    <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_MICROPHONE / FOREGROUND_SERVICE_CAMERA:</strong> Para mantener activos el reconocimiento de voz y el modo de gestos en segundo plano</li>
+    <li><strong>WAKE_LOCK:</strong> Para mantener el procesamiento activo mientras se ejecutan comandos</li>
+    <li><strong>USE_BIOMETRIC:</strong> Para autenticación biométrica en funciones protegidas</li>
+    <li><strong>VIBRATE:</strong> Para retroalimentación háptica al recibir comandos</li>
+    <li><strong>ACCESS_WIFI_STATE / CHANGE_WIFI_STATE:</strong> Para controlar el WiFi mediante comandos de voz</li>
+    <li><strong>BLUETOOTH / BLUETOOTH_ADMIN:</strong> Para controlar Bluetooth mediante comandos de voz</li>
+    <li><strong>WRITE_SETTINGS:</strong> Para ajustar configuraciones del sistema (brillo, volumen) por voz</li>
+    <li><strong>ACCESS_NOTIFICATION_POLICY:</strong> Para controlar el modo No molestar mediante comandos de voz</li>
+    <li><strong>ACCESSIBILITY SERVICE:</strong> Para ejecutar acciones en otras aplicaciones según los comandos del usuario</li>
+  </ul>
+
+  <h2>6. Seguridad</h2>
+  <p>Implementamos medidas técnicas razonables para proteger la información del usuario. Sin embargo, ningún método de transmisión por internet es 100% seguro.</p>
+
+  <h2>7. Privacidad de menores</h2>
+  <p>AirVox no está dirigida a menores de 13 años y no recopila intencionalmente información de menores.</p>
+
+  <h2>8. Cambios a esta política</h2>
+  <p>Podemos actualizar esta política ocasionalmente. Notificaremos cualquier cambio significativo a través de la ficha de la aplicación en Google Play.</p>
+
+  <h2>9. Contacto</h2>
+  <p>Si tienes preguntas sobre esta política de privacidad, puedes contactarnos en:</p>
+  <p><strong>Email:</strong> ginoarez23@gmail.com</p>
+
+</body>
+</html>
